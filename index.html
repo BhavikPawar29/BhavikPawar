@@ -334,18 +334,23 @@
   <p class="foot"><a href="#about">About</a><a href="#projects">Work</a><a href="#github">GitHub</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="Bhavik_Pawar_CV.pdf" download>Resume ↓</a></p>
 </header>
 
-  <section id="about">
-    <h2 class="sh">About me<u>_</u><span class="ch" data-n="1">CH 1</span></h2>
-    <div class="about">
-      <div>
-        <p class="ink">I’m a computer-engineering student in Nashik who started building before I was ready, and kept going.</p>
-        <p>I like knowing how things work underneath the abstraction, so I build them from the fundamentals up: multi-tenant backends, document-retrieval pipelines and machine-learning systems.</p>
-        <p>Clean code is a love letter to whoever reads it next. Always curious. Always building.</p>
-        <p class="ink">“Understanding a thing means building it from nothing.”</p>
-      </div>
+  
+<section id="about">
+  <h2 class="sh">About me<u>_</u><span class="ch" data-n="1">CH 1</span></h2>
+  <div class="about">
+    <div>
+      <p class="ink">I'm a final year computer-engineering undergrad from Nashik, interested in how things work beneath the surface.</p>
+
+      <p>Most of my time goes into Rust, backend engineering and AI systems. I enjoy building things from scratch, understanding the underlying concepts, and figuring out why things work the way they do. Currently exploring systems programming, knowledge graphs and the world of LLMs.</p>
+
+      <p>Outside of tech, I'm a passionate cinephile. I love watching movies, discussing them, and occasionally going down rabbit holes about the stories, direction and filmmaking behind them.</p>
+
+      <p class="ink">Usually either building something, watching a film, or thinking about what to build next.</p>
     </div>
-    <div class="rule"></div>
-  </section>
+  </div>
+  <div class="rule"></div>
+</section>
+
 
   <section id="skills">
     <h2 class="sh">Skills<u>_</u><span class="ch" data-n="2">CH 2</span></h2>
@@ -361,37 +366,83 @@
     <div class="rule"></div>
   </section>
 
-  <section id="projects">
-    <h2 class="sh">Projects<u>_</u><span class="ch" data-n="3">CH 3</span></h2>
-    <div class="log">
-      <details name="p" id="p1" open>
-        <summary><span>01</span><h3>Sanctum</h3><span>// Security</span><span>2026</span></summary>
-        <div class="more"><canvas data-k="sphere" data-s="1"></canvas><div class="in"><p>Many tenants, none of whom see each other. A multi-tenant SaaS backend with JWT authentication, role-based access control, full data isolation and REST APIs, deployed to the cloud.</p><div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span></div></div></div>
-      </details>
-      <details name="p" id="p2">
-        <summary><span>02</span><h3>VectorDoc</h3><span>// Retrieval</span><span>2025</span></summary>
-        <div class="more"><canvas data-k="net" data-s="2"></canvas><div class="in"><p>Ask the document what it meant to say. A retrieval-augmented generation pipeline that queries documents through embeddings, vector search and LLM responses.</p><div class="tags"><span>Python</span><span>ChromaDB</span><span>LLMs</span><span>RAG</span></div></div></div>
-      </details>
-      <details name="p" id="p3">
-        <summary><span>03</span><h3>Stock Prediction Model</h3><span>// Signal</span><span>2024</span></summary>
-        <div class="more"><canvas data-k="wave" data-s="3"></canvas><div class="in"><p>Reading signals out of noise. A machine-learning pipeline for NIFTY50 prediction using RSI, MACD and OBV indicators.</p><div class="tags"><span>Python</span><span>Scikit-learn</span></div></div></div>
-      </details>
-      <details name="p" id="p4">
-        <summary><span>04</span><h3>Gradient Descent From Scratch</h3><span>// Compute</span><span>2023</span></summary>
-        <div class="more"><canvas data-k="contour" data-s="4"></canvas><div class="in"><p>Understand the algorithm before trusting a library with it. Adaptive learning rate and convergence tracking, validated against scikit-learn.</p><div class="tags"><span>Python</span><span>NumPy</span></div></div></div>
-      </details>
-      <details name="p" id="p5">
-        <summary><span>05</span><h3>Doit</h3><span>// Craft</span><span>2023</span></summary>
-        <div class="more"><canvas data-k="grid" data-s="5"></canvas><div class="in"><p>Where the instinct for good design first formed. A modular Java application built on clean, object-oriented architecture.</p><div class="tags"><span>Java</span><span>OOP</span></div></div></div>
-      </details>
-      <details name="p" id="p6">
-        <summary><span>06</span><h3>Java Banking Application</h3><span>// Desktop</span><span>2022</span></summary>
-        <div class="more"><canvas data-k="bars" data-s="6"></canvas><div class="in"><p>The first time something felt real. A desktop banking system with authentication, transactions and JDBC-backed storage.</p><div class="tags"><span>Java</span><span>Swing</span><span>JDBC</span></div></div></div>
-      </details>
-    </div>
-    <p class="status"><b>SYS.RUN</b>2022 — 2026 · 06 entries</p>
-    <div class="rule"></div>
-  </section>
+  
+
+<section id="projects">
+  <h2 class="sh">Projects<u>_</u><span class="ch" data-n="5">CH 3</span></h2>
+  <div class="log">
+
+    <details name="p" id="p1" open>
+      <summary><span>01</span><h3>AGRAG</h3><span>// AI Engineering</span><span>2026</span></summary>
+      <div class="more">
+        <canvas data-k="sphere" data-s="1"></canvas>
+        <div class="in">
+          <p>A GraphRAG implementation built from scratch in Rust. It uses statistical methods for entity extraction, LLMs for relationship extraction, and knowledge graphs with community detection for retrieval.</p>
+          <div class="tags">
+            <span>Rust</span><span>GraphRAG</span><span>LLMs</span><span>Petgraph</span><span>Ollama</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details name="p" id="p2">
+      <summary><span>02</span><h3>CloudRack</h3><span>// Cloud & Infrastructure</span><span>2026</span></summary>
+      <div class="more">
+        <canvas data-k="net" data-s="2"></canvas>
+        <div class="in">
+          <p>A cloud storage backend I'm building in Rust. It uses Axum for the API, PostgreSQL for database storage, and SeaweedFS for S3-compatible file storage, all running through Docker Compose.</p>
+          <div class="tags">
+            <span>Rust</span><span>Axum</span><span>PostgreSQL</span><span>SeaweedFS</span><span>Docker</span><span>S3</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details name="p" id="p3">
+      <summary><span>03</span><h3>FastURL</h3><span>// Backend</span><span>2026</span></summary>
+      <div class="more">
+        <canvas data-k="wave" data-s="3"></canvas>
+        <div class="in">
+          <p>A URL shortener built with Rust and Axum. Started with in-memory storage and then moved to PostgreSQL for persistent storage, with plans to add Redis caching and load balancing.</p>
+          <div class="tags">
+            <span>Rust</span><span>Axum</span><span>PostgreSQL</span><span>REST API</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details name="p" id="p4">
+      <summary><span>04</span><h3>Sanctum</h3><span>// Backend</span><span>2026</span></summary>
+      <div class="more">
+        <canvas data-k="contour" data-s="4"></canvas>
+        <div class="in">
+          <p>A multi-tenant SaaS backend with JWT authentication, role-based access control and tenant-level data isolation. Includes REST APIs and uses PostgreSQL and Redis, with Docker for deployment.</p>
+          <div class="tags">
+            <span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details name="p" id="p5">
+      <summary><span>05</span><h3>VectorDoc</h3><span>// AI Engineering</span><span>2025</span></summary>
+      <div class="more">
+        <canvas data-k="grid" data-s="5"></canvas>
+        <div class="in">
+          <p>A document-based RAG application that lets users ask questions about their documents. Uses embeddings and vector search to retrieve relevant content and an LLM to generate answers.</p>
+          <div class="tags">
+            <span>Python</span><span>ChromaDB</span><span>LLMs</span><span>RAG</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+  <p class="status"><b>SYS.RUN</b>2025 — 2026 · 05 entries</p>
+  <div class="rule"></div>
+</section>
+
+
 
   <section id="github">
     <h2 class="sh">GitHub<u>_</u><span class="ch" data-n="4">CH 4</span></h2>
@@ -417,8 +468,8 @@
     <div class="rec">
       <div class="tl">
         <article><h3>4Fox Solutions — Backend developer intern <em>Jan–Feb 2026</em></h3><p>Built a multi-tenant SaaS backend with FastAPI, JWT and role-based access control, PostgreSQL and Redis. Deployed with Docker to Render, Supabase and Upstash; tested and documented with Postman and Swagger.</p></article>
-        <article><h3>President, Coding Club <em>2025–26</em></h3><p>GGS College of Engineering. Earlier Purchase and Sponsorship Head.</p></article>
-        <article><h3>Advisor, Department Advisory Board <em>MET</em></h3><p>MET Bhujbal Knowledge City. Contributed to academic planning, technical direction and student development.</p></article>
+        <article><h3>President, Coding Club <em>2026–27</em></h3><p>Guru Gobind Singh College Of Engineering & Research Centre, Nashik</p></article>
+        <article><h3>Advisor, Department Advisory Board <em>2022-23</em></h3><p>MET Bhujbal Knowledge City. Contributed to academic planning, technical direction and student development.</p></article>
       </div>
     </div>
     <div class="rule"></div>
@@ -432,7 +483,23 @@
         <article><h3>Diploma, Computer Engineering <em>2021 – 24</em></h3><p>MET Bhujbal Knowledge City, Institute of Technology, Nashik.</p></article>
       </div>
     </div>
-    <div class="paper"><b>Paper</b><div><h3>Genomic Sequence, Analysis and Functional Annotation Prediction Software</h3><p>Pawar, Bhavik D., et al. Journal of Computational Science and Engineering, Vol. 2, Issue 3, 2024.</p></div></div>
+    
+<div class="paper">
+  <b>Paper</b>
+  <div>
+    <h3>Towards a Unified Local-First Computing Environment for Multi-Device Development</h3>
+    <p>Bhavik D. Pawar, et al. International Journal of Scientific Research in Engineering and Management (IJSREM), Vol. 10, Issue 11, November 2026.</p>
+  </div>
+</div>
+
+<div class="paper">
+  <b>Paper</b>
+  <div>
+    <h3>Genomic Sequence, Analysis and Functional Annotation Prediction Software</h3>
+    <p>Pawar, Bhavik D., et al. Journal of Computational Science and Engineering, Vol. 2, Issue 3, 2024.</p>
+  </div>
+</div>
+
     <div class="rule"></div>
   </section>
 
@@ -446,24 +513,31 @@
     </div>
   </section>
 
-  <footer class="sleeve" id="contact">
-    <canvas id="sleeve" width="300" height="300" role="img" aria-label="Grainy abstract marbled artwork"></canvas>
-    <div class="text">
-      <h2 class="dash">Afterword</h2>
-      <p>I’m a computer-engineering student in Nashik who started building before I was ready, and kept going.</p>
-      <p>I like knowing how things work underneath the abstraction, so I build them from the fundamentals up. Clean code is a love letter to whoever reads it next.</p>
-      <ul class="links">
-        <li>Email : <a href="mailto:bhavikdeepawar007@gmail.com">bhavikdeepawar007@gmail.com</a></li>
-        <li>GitHub : <a href="https://github.com/BhavikPawar29" target="_blank" rel="noopener">BhavikPawar29</a></li>
-        <li>LinkedIn : <a href="https://www.linkedin.com/in/bhavikdhpawar" target="_blank" rel="noopener">bhavikdhpawar</a></li>
-        <li>Phone : <a href="tel:+919156543168">+91 91565 43168</a></li>
-        <li>CV : <a href="Bhavik_Pawar_CV.pdf" download>Download (PDF)</a></li>
-        <li><button type="button" id="open">Write a message ››</button></li>
-      </ul>
-      <p class="copy">© 2026 Bhavik D. Pawar</p>
-    </div>
-    <a class="vert" href="#top">Bhavik Pawar</a>
-  </footer>
+  
+
+<footer class="sleeve" id="contact">
+  <canvas id="sleeve" width="300" height="300" role="img" aria-label="Grainy abstract marbled artwork"></canvas>
+  <div class="text">
+    <h2 class="dash">Afterword</h2>
+    <p>Hey, you scrolled this far. Let's build something together.</p>
+    <p>Got a project, an opportunity, or something interesting in mind? Feel free to reach out. I'm always happy to hear from you. Let's make it happen.</p>
+    <p>Drop me an email or leave a message below. I'll get back to you.</p>
+
+    <ul class="links">
+      <li>Email : <a href="mailto:bhavikdeepawar007@gmail.com">bhavikdeepawar007@gmail.com</a></li>
+      <li>GitHub : <a href="https://github.com/BhavikPawar29" target="_blank" rel="noopener">BhavikPawar29</a></li>
+      <li>LinkedIn : <a href="https://www.linkedin.com/in/bhavikdhpawar" target="_blank" rel="noopener">bhavikdhpawar</a></li>
+      <li>X : <a href="https://x.com/BhavikPawar1899" target="_blank" rel="noopener">@BhavikPawar1899</a></li>
+      <li>Phone : <a href="tel:+919156543168">+91 91565 43168</a></li>
+      <li><button type="button" id="open">Write a message ››</button></li>
+    </ul>
+
+    <p class="copy">© 2026 Bhavik D. Pawar</p>
+  </div>
+  <a class="vert" href="#top">Bhavik Pawar</a>
+</footer>
+
+
 </main>
 
 <dialog id="note" aria-label="Write a message">
