@@ -959,7 +959,7 @@ var bd = bc.getImageData(0, 0, cols, rows).data;
     var form = this, btn = document.getElementById('sendBtn');
     if (!window.emailjs) { btn.textContent = 'Unavailable'; return; }
     btn.disabled = true; btn.textContent = 'Sending…';
-    emailjs.send('service_5ca8hf5', 'template_op2qcqr', { from_name: form.from_name.value, from_email: form.from_email.value, message: form.message.value })
+    emailjs.send('service_rv5382j', 'template_op2qcqr', { from_name: form.from_name.value, from_email: form.from_email.value, message: form.message.value })
       .then(function () { btn.textContent = 'Sent'; form.reset(); })
       .catch(function () { btn.textContent = 'Failed, retry'; })
       .finally(function () { btn.disabled = false; });
