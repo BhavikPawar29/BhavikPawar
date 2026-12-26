@@ -431,6 +431,20 @@
     .sleeve .text .quote { margin-top:12px !important; font-size:13px !important; } .quote cite { font-size:10px; }
     .vert { top:66px !important; }
   }
+
+  /* fun-fact box */
+  .fact { position:relative; margin:22px 0; padding:16px 20px 16px 22px; border-left:4px solid var(--red); border-top:1px dashed var(--line); border-bottom:1px solid rgba(235,233,228,.08); background:rgba(255,255,255,.015); }
+  .fact-h { display:flex; align-items:center; gap:10px; color:var(--red); font-size:15px; letter-spacing:.02em; margin-bottom:8px; }
+  .fact-h svg { width:20px; height:20px; flex:none; }
+  .fact p { margin:0 !important; color:var(--ink); }
+  /* gh graph: no scrollbars, swipe on phones */
+  .gh-graph{overflow:hidden}
+  .gh-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .gh-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+  @media (min-width:1001px){.gh-scroll{overflow:hidden}.gh-months,.gh-grid,.gh-note{min-width:0}}
+  .gh-graph{padding:22px 26px 18px}
+  .gh-graph{border-color:rgba(235,233,228,.35)}
+  @media (max-width:1000px){.gh-months,.gh-grid,.gh-note{min-width:760px}}
 </style>
 </head>
 <body>
@@ -464,7 +478,10 @@
       
       <p>I'm currently seeking job opportunities in software engineering.</p>
       
-      <p>FUNFACT: I just love watching movies, I watch about a movie a day,I try. Because who am I without my love for movies ?</p>
+      <div class="fact">
+        <div class="fact-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9zm-.2-1.200 1.500-4.400 3.700 1.100-1.100 3.300H2.800zm5.700-3.200 3.700 1.100-1.100 3.300H7.400l1.100-4.400zm5.600 1.700 3.700 1.100-1.100 3.300H13l1.100-4.400zm5.600 1.700L21.800 7.800H20.200l-1-3.300 1.500.5z"/></svg><span>fun-fact.log</span></div>
+        <p>I just love watching movies, I watch about a movie a day,I try. Because who am I without my love for movies ?</p>
+      </div>
 
       <!-- <p class="ink">Usually either building something, watching a film, or thinking about what to build next.</p> -->
     </div>
@@ -618,10 +635,10 @@
         <p><b id="gh-best">—</b><span>best day</span></p>
         <a class="btn" href="https://github.com/BhavikPawar29" target="_blank" rel="noopener">github.com/BhavikPawar29</a>
       </div>
-      <div class="gh-graph">
+      <div class="gh-graph"><div class="gh-scroll">
         <div class="gh-months" id="gh-months"></div>
         <div class="gh-grid" id="gh-grid" aria-label="GitHub contribution graph"></div>
-        <p class="gh-note"><span id="gh-msg">// loading contributions…</span><span class="gh-legend">less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> more</span></p>
+        <p class="gh-note"><span id="gh-msg">// loading contributions…</span><span class="gh-legend">less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> more</span></p></div>
       </div>
     </div>
     <div class="rule"></div>
@@ -822,7 +839,7 @@
       ['gh-total','gh-days','gh-streak','gh-best'].forEach(function (id) { document.getElementById(id).textContent = '—'; });
       msg.textContent = '// live graph unavailable, open the profile'; }
     fetch('https://github-contributions-api.jogruber.de/v4/' + USER + '?y=last').then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { if (!j.contributions || !j.contributions.length) throw 0; draw(j.contributions); }).catch(empty);
+      .then(function (j) { if (!j.contributions || !j.contributions.length) throw 0; draw(j.contributions); var g=document.querySelector('.gh-scroll'); if(g) g.scrollLeft=g.scrollWidth; }).catch(empty);
   })();
 
   // terminal bar appears after the landing page; nav highlight
@@ -994,7 +1011,7 @@
     var fcells = [];
     if (BFIMG.complete && BFIMG.naturalWidth) {
       var gq = document.querySelector('.greet'), gr = gq ? gq.getBoundingClientRect() : { left: w * .2, top: 300 }, bMob2 = w < 700;
-      var bw = bMob2 ? 140 : 270, bh = bw * 310 / 240, bx0 = Math.max(4, gr.left - bw * (bMob2 ? .05 : .5)), by0 = Math.max(bMob2 ? 96 : 56, gr.top + (window.scrollY || 0) - bh * (bMob2 ? .98 : .9));
+      var bw = bMob2 ? 140 : 270, bh = bw * 310 / 240, hq = document.querySelector('.greet .hi'), hr = hq ? hq.getBoundingClientRect() : gr, bx0 = Math.max(4, hr.left - bw * (bMob2 ? .5 : .66)), by0 = Math.max(bMob2 ? 92 : 50, hr.top + (window.scrollY || 0) - bh * (bMob2 ? .99 : 1.02));
       var fcw = bMob2 ? 4.4 : 5.6, fch = fcw * 1.2, fz = fch * 1.22, fw = Math.ceil(bw / fcw), fh = Math.ceil(bh / fch);
       var fo = document.createElement('canvas'); fo.width = fw; fo.height = fh; var fc = fo.getContext('2d', { willReadFrequently: true });
       fc.fillStyle = '#000'; fc.fillRect(0, 0, fw, fh);
@@ -1003,11 +1020,37 @@
       /* extra detail: dark wing veins fanning from the body (right side after the flip) */
       fc.strokeStyle = 'rgba(0,0,0,.55)'; fc.lineCap = 'round';
       for (var vv = 0; vv < 9; vv++) { var an = Math.PI * (1.04 + vv * .075), L = fh * (.34 + .22 * ((vv * 5) % 3) / 2); fc.lineWidth = .55 + (vv % 3) * .25; fc.beginPath(); fc.moveTo(fw * .84, fh * .62); fc.quadraticCurveTo(fw * .84 + Math.cos(an) * L * .5, fh * .62 + Math.sin(an) * L * .62, fw * .84 + Math.cos(an) * L, fh * .62 + Math.sin(an) * L * .92); fc.stroke(); }
+      /* antennae */
+      fc.strokeStyle = 'rgb(255,255,255)'; fc.fillStyle = 'rgb(255,255,255)'; fc.lineCap = 'round'; fc.lineWidth = .95;
+      [[.96, .10, .90, .30], [.995, .27, .93, .42]].forEach(function (A) { fc.beginPath(); fc.moveTo(fw * .80, fh * .50); fc.quadraticCurveTo(fw * A[2], fh * A[3], fw * A[0], fh * A[1]); fc.stroke(); fc.beginPath(); fc.arc(fw * A[0], fh * A[1], 1.1, 0, 7); fc.fill(); });
+      /* hindwing tail-wings: tapering stalk that swells into a small paddle tip */
+      fc.fillStyle = 'rgb(255,255,255)';
+      function tailWing(x0, y0, cx, cy, x1, y1, wb, wn, wp) {
+        var L = [], R = [], N = 28;
+        for (var i = 0; i <= N; i++) {
+          var t = i / N, u = 1 - t, px = u * u * x0 + 2 * u * t * cx + t * t * x1, py = u * u * y0 + 2 * u * t * cy + t * t * y1;
+          var dx = 2 * u * (cx - x0) + 2 * t * (x1 - cx), dy = 2 * u * (cy - y0) + 2 * t * (y1 - cy), dl = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / dl, ny = dx / dl;
+          var w = t < .45 ? wb + (wn - wb) * (t / .45) : t < .88 ? wn + (wp - wn) * Math.sin((t - .45) / .43 * Math.PI / 2) : wp * Math.sqrt(Math.max(0, (1 - t) / .12));
+          L.push([px + nx * w, py + ny * w]); R.push([px - nx * w, py - ny * w]);
+        }
+        fc.beginPath(); fc.moveTo(L[0][0], L[0][1]); for (var j = 1; j < L.length; j++) fc.lineTo(L[j][0], L[j][1]); for (var k = R.length - 1; k >= 0; k--) fc.lineTo(R[k][0], R[k][1]); fc.closePath(); fc.fill();
+      }
+      /* clean hindwing: one smooth lobe under the forewing that narrows toward the lower end, ending in a short tailwing */
+      fc.fillStyle = '#000'; fc.fillRect(0, fh * .62, fw, fh * .4);
+      var hg = fc.createLinearGradient(fw * .8, fh * .6, fw * .3, fh * .88); hg.addColorStop(0, 'rgb(215,215,215)'); hg.addColorStop(.6, 'rgb(150,150,150)'); hg.addColorStop(1, 'rgb(105,105,105)');
+      fc.fillStyle = hg; fc.beginPath(); fc.moveTo(fw * .80, fh * .55);
+      fc.bezierCurveTo(fw * .62, fh * .53, fw * .42, fh * .55, fw * .26, fh * .62);
+      fc.bezierCurveTo(fw * .19, fh * .72, fw * .26, fh * .82, fw * .37, fh * .87);
+      fc.bezierCurveTo(fw * .52, fh * .85, fw * .70, fh * .76, fw * .80, fh * .60); fc.closePath(); fc.fill();
+      fc.save(); fc.clip(); fc.strokeStyle = 'rgba(0,0,0,.6)'; fc.lineCap = 'round';
+      for (var hv = 0; hv < 6; hv++) { var ha = Math.PI * (.80 + hv * .065); fc.lineWidth = .5 + (hv % 2) * .25; fc.beginPath(); fc.moveTo(fw * .80, fh * .60); fc.quadraticCurveTo(fw * .80 + Math.cos(ha) * fw * .3, fh * .60 + Math.sin(ha) * -fh * .12 + fh * .08, fw * .80 + Math.cos(ha) * fw * .6, fh * .60 + Math.sin(ha) * -fh * .5 + fh * .38); fc.stroke(); }
+      fc.restore();
+      fc.fillStyle = 'rgb(205,205,205)'; tailWing(fw * .38, fh * .855, fw * .36, fh * .90, fw * .32, fh * .965, 1.9, .75, 1.7);
       var fd = fc.getImageData(0, 0, fw, fh).data, FAX = bx0 + bw * .84;
       for (var fy = 0; fy < fh; fy++) for (var fx = 0; fx < fw; fx++) {
         var fi = (fy * fw + fx) * 4, fl = Math.max(fd[fi], fd[fi + 1], fd[fi + 2]) / 255; if (fl < .16) continue;
         var FC = fl > .72 ? 'S@?@S' : fl > .45 ? '?#%S@' : fl > .28 ? '#%?+' : '+:%', fwh = Math.min(1, .35 + fl * .9);
-        fcells.push({ x: bx0 + fx * fcw, y: by0 + fy * fch + fz * .85, l: 8, ch: FC[(fx * 7 + fy * 13) % FC.length], bf: 1, fz: fz, ax: FAX, a: 1, w: false, col: 'rgb(' + (170 + fwh * 85 | 0) + ',' + (200 + fwh * 55 | 0) + ',255)', p: rnd() * 6.283 });
+        fcells.push({ x: bx0 + fx * fcw, y: by0 + fy * fch + fz * .85, l: 8, ch: FC[Math.floor((((Math.sin(fx * 12.9898 + fy * 78.233) * 43758.5453) % 1) + 1) % 1 * FC.length)], bf: 1, fz: fz, ax: FAX, a: 1, w: false, col: 'rgb(' + (170 + fwh * 85 | 0) + ',' + (200 + fwh * 55 | 0) + ',255)', p: rnd() * 6.283 });
       }
     }
     var bd = bc.getImageData(0, 0, cols, rows).data;
